@@ -276,27 +276,10 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
 }
 
 /* ══════════════════════════════════════════════
-   PROJECT WINDOWS (Work page + Home featured)
+   PROJECT WINDOWS (Projects page + Home)
    ══════════════════════════════════════════════ */
-.pw-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3.5rem 2.5rem;
-}
-
 .pw { min-width: 0; }
-.pw.lead { grid-column: 1 / -1; }
 
-.pw-open {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 1.3rem;
-  width: 100%;
-  cursor: pointer;
-}
-.pw-open:focus-visible .pw-stage { outline: 3px solid var(--accent); outline-offset: 4px; }
 
 /* the colored "stage" the project sits on */
 .pw-stage {
@@ -311,11 +294,6 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
   isolation: isolate;
   background: var(--stage);
   transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s cubic-bezier(.2,.8,.2,1);
-}
-.pw-open:hover .pw-stage,
-.pw-open:focus-visible .pw-stage {
-  transform: translateY(-6px);
-  box-shadow: 0 34px 60px -34px rgba(17, 20, 24, 0.55);
 }
 
 /* the screenshot, framed like an app window peeking out of the stage */
@@ -340,7 +318,6 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
   width: 100%;
   height: auto;
 }
-.pw-open:hover .pw-shot { transform: translate(-2.5%, -4%); }
 
 /* stage palettes, one per project */
 .st-evac   { --stage: radial-gradient(120% 90% at 0% 0%, #EAF4F8 0%, #C9E0EA 70%); }
@@ -354,12 +331,6 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
 
 .st-nba    { --stage: radial-gradient(120% 90% at 100% 0%, #EEF7F1 0%, #CFE8D9 75%); }
 
-.pw-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 0 0.2rem;
-}
 .pw-meta {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -378,30 +349,6 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
   line-height: 1.6;
   color: var(--muted);
 }
-.pw-cta {
-  padding-top: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.25s, transform 0.25s;
-}
-.pw-open:hover .pw-cta,
-.pw-open:focus-visible .pw-cta { opacity: 1; transform: none; }
-@media (hover: none) { .pw-cta { opacity: 1; transform: none; } }
-
-/* lead window: big stage beside the text */
-.pw.lead .pw-open {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  align-items: center;
-  gap: 3rem;
-}
-.pw.lead .pw-stage { aspect-ratio: 16 / 10; }
-.pw.lead .pw-shot { left: 7%; top: 13%; width: 100%; }
-.pw.lead .pw-title { font-size: clamp(1.8rem, 3vw, 2.3rem); }
-.pw.lead .pw-hook { font-size: 1.1rem; }
 
 .pw-detail[hidden] { display: none; }
 
@@ -481,15 +428,7 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
 
 html.pd-lock { overflow: hidden; }
 
-@media (max-width: 860px) {
-  .pw.lead .pw-open { display: flex; gap: 1.3rem; align-items: stretch; }
-  .pw.lead .pw-stage { aspect-ratio: 4 / 3; }
-  .pw.lead .pw-shot { left: 9%; top: 15%; width: 104%; }
-  .pw.lead .pw-title { font-size: 1.45rem; }
-  .pw.lead .pw-hook { font-size: 1rem; }
-}
 @media (max-width: 700px) {
-  .pw-grid { grid-template-columns: 1fr; gap: 3rem; }
   .pd-body { padding: 1.6rem 1.4rem 2rem; }
   .pd[open] { padding: 0; align-items: flex-end; }
   .pd-panel { max-height: 92vh; border-radius: 20px 20px 0 0; }

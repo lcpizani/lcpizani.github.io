@@ -9,7 +9,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRBLCZBWV"></script>
-  <script src="site-head.js"></script>
+  <script src="site-head.js?v=2"></script>
   <title>Lucas Pizani — Data Science & Machine Learning</title>
   <meta name="description"
     content="Hey, I'm Lucas. I'm studying to become a data scientist and machine learning engineer, doing my Master's in Data Science at NYU." />
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <style>
     /* ── HERO (centered, big) ── */
     .hero {
@@ -179,10 +179,6 @@
       text-underline-offset: 4px;
     }
 
-    .home-feat {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
     @media (max-width: 980px) {
       .about-me {
         grid-template-columns: 1fr;
@@ -193,19 +189,11 @@
       .about-photo {
         max-width: 380px;
       }
-
-      .home-feat {
-        grid-template-columns: 1fr 1fr;
-      }
     }
 
     @media (max-width: 700px) {
       .hero {
         min-height: calc(80vh - 88px);
-      }
-
-      .home-feat {
-        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -294,53 +282,118 @@
         <h2>A few things I've built</h2>
         <a href="projects.html" data-track="home: see all work">See all →</a>
       </div>
-      <div class="pw-grid home-feat">
-        <div class="pw">
-          <a class="pw-open" href="projects.html#time-to-safety" data-track="featured: time to safety">
-            <span class="pw-stage st-evac">
-              <span class="pw-shot"><img src="assets/screenshot_evac.jpg" alt="Time to Safety flood evacuation planner"
-                  width="1400" height="787" loading="lazy" /></span>
-            </span>
-            <span class="pw-text">
-              <span class="pw-meta">IBM Z Datathon · 2026</span>
-              <span class="pw-title">Time to Safety</span>
-              <span class="pw-hook">How much time does each village in Nepal have when a flash flood is coming?</span>
-              <span class="pw-cta">Take a closer look →</span>
-            </span>
-          </a>
+      <div class="pw-list home-list">
+      <article class="pw" id="time-to-safety" style="--tint:#E4F0F5">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">IBM Z Datathon · Team Latinos</span>
+            <span class="pw-title"><span class="pw-name">Time to Safety</span></span>
+            <span class="pw-hook">How much time does each village in Nepal have when a flash flood is coming? We
+              built a tool to answer that in seconds.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-evac">
+            <span class="pw-shot"><img loading="lazy" src="assets/screenshot_evac.jpg" alt="Time to Safety flood evacuation planner"
+                width="1400" height="787" /></span>
+          </span>
+          <p>A flash flood gives people minutes, not hours. Our tool takes a single upstream flood report and works
+            out, village by village, when the water arrives and how long people need to walk to high ground. It
+            even flags which bridges not to cross.</p>
+          <p>We tested it on a real flood from October 2026. The official warning went out at 06:40, too late for
+            1,456 people. A warning at 03:30 would have reached every one of them in time.</p>
+          <p>We built it as Team Latinos for the IBM Z Datathon, running on an IBM z17. We won at NYU and took
+            1st place for AI Excellence in the Americas.</p>
+          <div class="pd-tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span
+              class="tag">GRASS GIS</span><span class="tag">IBM LinuxONE</span>
+          </div>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://github.com/larubiano0/evac-ai" target="_blank" rel="noopener noreferrer"
+              data-track="work: time to safety github">See it on GitHub →</a>
+          </div>
         </div>
-        <div class="pw">
-          <a class="pw-open" href="projects.html#world-cup-predictor" data-track="featured: world cup predictor">
-            <span class="pw-stage st-wc">
-              <span class="pw-shot"><img src="assets/screenshot_wc.jpg" alt="World Cup Predictor dashboard"
-                  width="1400" height="746" loading="lazy" /></span>
-            </span>
-            <span class="pw-text">
-              <span class="pw-meta">Personal project · 2026</span>
-              <span class="pw-title">World Cup Predictor</span>
-              <span class="pw-hook">A prediction league so my friends and I could argue about the World Cup with
-                points on the line.</span>
-              <span class="pw-cta">Take a closer look →</span>
-            </span>
-          </a>
+      </article>
+
+      <!-- World Cup Predictor -->
+      <article class="pw" id="world-cup-predictor" style="--tint:#F4EEDD">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">Personal project</span>
+            <span class="pw-title"><span class="pw-name">World Cup Predictor</span></span>
+            <span class="pw-hook">A prediction league so my friends and I could argue about the World Cup with
+              points on the line.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-wc">
+            <span class="pw-shot"><img loading="lazy" src="assets/screenshot_wc.jpg" alt="World Cup Predictor dashboard"
+                width="1400" height="746" /></span>
+          </span>
+          <p>Soccer and building things in the same project, so this one was bound to happen.</p>
+          <p>You create a private league with your friends, predict the exact score of every match, and watch the
+            leaderboard move as the games play out. Predictions lock the second a match kicks off, so no
+            last-minute changes.</p>
+          <div class="pd-tags">
+            <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span
+              class="tag">PostgreSQL</span><span class="tag">GCP</span>
+          </div>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://wcfootballpredictions.com" target="_blank" rel="noopener noreferrer"
+              data-track="work: world cup live">Open the live app →</a>
+          </div>
         </div>
-        <div class="pw">
-          <a class="pw-open" href="projects.html#midnight-mystery" data-track="featured: midnight mystery">
-            <span class="pw-stage st-mm">
-              <span class="pw-shot"><img src="assets/screenshot_mm.jpg" alt="Midnight Mystery case builder"
-                  width="1400" height="746" loading="lazy" /></span>
-            </span>
-            <span class="pw-text">
-              <span class="pw-meta">Hugging Face hackathon · 2026</span>
-              <span class="pw-title">Midnight Mystery</span>
-              <span class="pw-hook">A murder mystery where the AI writes the case and plays every suspect.</span>
-              <span class="pw-cta">Take a closer look →</span>
-            </span>
-          </a>
+      </article>
+
+      <!-- Midnight Mystery -->
+      <article class="pw" id="midnight-mystery" style="--tint:#ECEAF0">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">Hugging Face hackathon</span>
+            <span class="pw-title"><span class="pw-name">Midnight Mystery</span></span>
+            <span class="pw-hook">A murder mystery where the AI writes the case and plays every suspect.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-mm">
+            <span class="pw-shot"><img loading="lazy" src="assets/screenshot_mm.jpg" alt="Midnight Mystery case builder"
+                width="1400" height="746" /></span>
+          </span>
+          <p>One model (about 27B parameters) writes the whole case: the plot, the suspects, the clues and the
+            lies. Then it plays every character live while you interrogate them and try to catch the one who's
+            not telling the truth.</p>
+          <p>Every game is a brand new crime.</p>
+          <div class="pd-tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Gradio</span><span
+              class="tag">Phaser 3</span><span class="tag">Qwen3.5-27B</span>
+          </div>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://huggingface.co/spaces/lcpizani/midnight_mystery_space"
+              target="_blank" rel="noopener noreferrer" data-track="work: midnight mystery play">Play it on Hugging Face →</a>
+          </div>
         </div>
+      </article>
       </div>
     </section>
   </main>
+
+  <dialog class="pd" aria-labelledby="pd-title">
+    <div class="pd-panel">
+      <button class="pd-close" type="button" aria-label="Close">×</button>
+      <div class="pd-media-slot"></div>
+      <div class="pd-body">
+        <span class="pw-meta pd-meta"></span>
+        <h2 class="pw-title" id="pd-title"></h2>
+        <div class="pd-content"></div>
+      </div>
+    </div>
+  </dialog>
 
   <footer>
     <span>© 2026 Lucas Carbognin Pizani</span>
@@ -352,7 +405,8 @@
     </div>
     <span class="footer-loc">New York City</span>
   </footer>
-  <script src="nav.js"></script>
+  <script src="projects.js?v=2"></script>
+  <script src="nav.js?v=2"></script>
 </body>
 
 </html>
