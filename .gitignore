@@ -41,3 +41,9 @@ build/
 # Tool-specific
 openspec
 .claude
+
+# Original photos/screenshots (full-size, may contain metadata).
+# The site uses the web-sized, metadata-free copies instead.
+*.HEIC
+*.heic
+assets/screenshot_learning_agent.png

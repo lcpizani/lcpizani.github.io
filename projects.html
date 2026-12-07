@@ -4,26 +4,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRBLCZBWV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-XKRBLCZBWV');
-  </script>
+  <script src="site-head.js"></script>
   <title>Projects — Lucas Pizani</title>
   <meta name="description"
-    content="Projects by Lucas Pizani: flash-flood evacuation planning, AI agents, a World Cup prediction app and Kaggle competition work." />
+    content="Things Lucas Pizani has built: flash-flood evacuation planning, AI agents, a World Cup prediction app and Kaggle competition work." />
+  <link rel="canonical" href="https://lcpizani.github.io/projects.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lucas Pizani" />
   <meta property="og:title" content="Projects — Lucas Pizani" />
   <meta property="og:description"
-    content="Competitions, hackathons and side projects: turning messy data into working systems." />
+    content="Some for competitions, some for fun, most because I couldn't stop thinking about the idea." />
   <meta property="og:url" content="https://lcpizani.github.io/projects.html" />
-  <meta property="og:image" content="https://lcpizani.github.io/assets/profile_hero.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://lcpizani.github.io/assets/screenshot_evac.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,228 +29,18 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .proj-intro {
-      max-width: 520px;
-      margin: 0.8rem 0 2rem;
-      color: var(--muted);
+    .work-head {
+      max-width: 640px;
+      margin-bottom: 3.5rem;
     }
 
-    /* filter bar */
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-    }
-
-    .filter-btn {
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-2);
-      background: var(--surface);
-      color: var(--ink-2);
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--ink);
-    }
-
-    .filter-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--surface);
-    }
-
-    /* card grid */
-    .proj-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .proj-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* the lead project spans the full row, image beside text */
-    .proj-card.lead {
-      grid-column: 1 / -1;
-      flex-direction: row;
-    }
-
-    .proj-card.lead .proj-thumb {
-      width: 52%;
-      height: auto;
-      min-height: 280px;
-      border-bottom: none;
-      border-right: 1px solid var(--border);
-    }
-
-    .proj-card.lead .proj-thumb img {
-      object-position: left top;
-    }
-
-    /* thumbnail */
-    .proj-thumb {
-      height: 200px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-
-    .proj-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      display: block;
-    }
-
-    /* text placeholder for projects without a screenshot */
-    .thumb-text {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 500;
-      color: var(--ink-2);
-    }
-
-    .thumb-text small {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 400;
-      color: var(--muted-2);
-      margin-top: 0.4rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* card body */
-    .proj-body {
-      padding: 1.4rem 1.5rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .proj-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .proj-cat {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .proj-title {
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 0.35rem;
-      line-height: 1.25;
-    }
-
-    .proj-company {
-      font-size: 0.85rem;
-      color: var(--muted-2);
-      margin-bottom: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .proj-company .logo-chip {
-      --chip: 20px;
-    }
-
-    .proj-desc {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.7;
+    .work-head h1 {
       margin-bottom: 1.2rem;
-      flex: 1;
     }
 
-    .proj-footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
-    }
-
-    .proj-link {
-      margin-left: auto;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-      white-space: nowrap;
-      padding-left: 0.5rem;
-    }
-
-    .proj-link:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .note-box {
-      margin-top: 2.5rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .note-box a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .note-box a:hover {
-      color: var(--accent-hover);
-    }
-
-    @media (max-width: 860px) {
-      .proj-card.lead {
-        flex-direction: column;
-      }
-
-      .proj-card.lead .proj-thumb {
-        width: 100%;
-        height: 200px;
-        min-height: 0;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-    }
-
-    @media (max-width: 700px) {
-      .proj-grid {
-        grid-template-columns: 1fr;
-      }
+    .work-head p {
+      font-size: 1.15rem;
+      color: var(--ink-2);
     }
   </style>
 </head>
@@ -262,14 +50,12 @@
     <a class="nav-brand" href="index.html">
       <span class="nav-name">Lucas Pizani</span>
       <span class="nav-sep">|</span>
-      <span class="nav-role">ML Engineer / Data Scientist</span>
+      <span class="nav-role">Data Science & ML</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="projects.html" class="active">Projects</a></li>
-      <li><a href="experience.html">Experience</a></li>
-      <li><a href="contact.html">Contact</a></li>
     </ul>
     <button class="nav-burger" aria-label="Toggle menu" aria-expanded="false">
       <span></span>
@@ -278,223 +64,257 @@
     </button>
   </nav>
 
-  <div class="page">
-    <p class="eyebrow fade">Work</p>
-    <h1 class="fade-2">Projects</h1>
-    <p class="proj-intro fade-2">Competitions, hackathons and side projects: turning messy data into working systems.</p>
+  <main class="page">
+    <header class="work-head">
+      <h1 class="fade">Things I've built</h1>
+      <p class="fade-2">Some for competitions, some for fun, most of them because I couldn't stop thinking about
+        the idea. Click any of them for a closer look.</p>
+    </header>
 
-    <div class="filter-bar fade-3">
-      <button class="filter-btn active" data-cat="all">All</button>
-      <button class="filter-btn" data-cat="ml">Machine Learning</button>
-      <button class="filter-btn" data-cat="ai">AI Agents</button>
-      <button class="filter-btn" data-cat="data">Data</button>
-      <button class="filter-btn" data-cat="fullstack">Full-Stack</button>
-    </div>
+    <div class="pw-list fade-3">
 
-    <div class="proj-grid">
-
-      <div class="proj-card lead fade-3" data-cats="ml,data,fullstack">
-        <div class="proj-thumb">
-          <img src="assets/screenshot_evac.jpg" alt="Time to Safety flood warning planner" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="proj-cat">Machine Learning</span>
-            <span class="proj-status s-done">Completed</span>
-          </div>
-          <div class="proj-title">Time to Safety: Flash-Flood Warning for Nepal</div>
-          <div class="proj-company">IBM Z Datathon · Team Latinos · 2026</div>
-          <p class="proj-desc">Turns one upstream flood report into a per-settlement evacuation plan in seconds: when the
-            wave arrives, how long it takes to walk uphill to safe ground, which bridges not to cross, and who has no
-            time left. We replayed the Oct 11, 2026 Budhi Gandaki flood. The official SMS went out at 06:40 and left
-            all 1,456 people without enough time. With a warning at 03:30 instead, none would have been left without
-            time. Damage and flood-area models are trained on real 2026 floods, and a what-if map runs on the IBM
-            z17's on-chip AI accelerator.</p>
-          <div class="proj-footer">
+      <!-- Time to Safety -->
+      <article class="pw" id="time-to-safety" style="--tint:#E4F0F5">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">IBM Z Datathon · Team Latinos</span>
+            <span class="pw-title"><span class="pw-name">Time to Safety</span></span>
+            <span class="pw-hook">How much time does each village in Nepal have when a flash flood is coming? We
+              built a tool to answer that in seconds.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-evac">
+            <span class="pw-shot"><img src="assets/screenshot_evac.jpg" alt="Time to Safety flood evacuation planner"
+                width="1400" height="787" /></span>
+          </span>
+          <p>A flash flood gives people minutes, not hours. Our tool takes a single upstream flood report and works
+            out, village by village, when the water arrives and how long people need to walk to high ground. It
+            even flags which bridges not to cross.</p>
+          <p>We tested it on a real flood from October 2026. The official warning went out at 06:40, too late for
+            1,456 people. A warning at 03:30 would have reached every one of them in time.</p>
+          <p>We built it as Team Latinos for the IBM Z Datathon, running on an IBM z17. We won at NYU and took
+            1st place for AI Excellence in the Americas.</p>
+          <div class="pd-tags">
             <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">scikit-learn</span><span
-              class="tag">GRASS GIS</span><span class="tag">IBM LinuxONE</span><span class="tag">Docker</span>
-            <a class="proj-link" href="https://github.com/larubiano0/evac-ai" target="_blank" rel="noopener"
-              data-track="projects: time to safety">GitHub →</a>
+              class="tag">GRASS GIS</span><span class="tag">IBM LinuxONE</span>
+          </div>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://github.com/larubiano0/evac-ai" target="_blank" rel="noopener noreferrer"
+              data-track="work: time to safety github">See it on GitHub →</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="proj-card fade-3" data-cats="ai">
-        <div class="proj-thumb thumb-text">
-          <div>plan → review → approve<small>planner and reviewer agents</small></div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="proj-cat">AI Agents</span>
-            <span class="proj-status s-wip">In progress</span>
+      <!-- World Cup Predictor -->
+      <article class="pw" id="world-cup-predictor" style="--tint:#F4EEDD">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">Personal project</span>
+            <span class="pw-title"><span class="pw-name">World Cup Predictor</span></span>
+            <span class="pw-hook">A prediction league so my friends and I could argue about the World Cup with
+              points on the line.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-wc">
+            <span class="pw-shot"><img src="assets/screenshot_wc.jpg" alt="World Cup Predictor dashboard"
+                width="1400" height="746" /></span>
+          </span>
+          <p>Soccer and building things in the same project, so this one was bound to happen.</p>
+          <p>You create a private league with your friends, predict the exact score of every match, and watch the
+            leaderboard move as the games play out. Predictions lock the second a match kicks off, so no
+            last-minute changes.</p>
+          <div class="pd-tags">
+            <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span
+              class="tag">PostgreSQL</span><span class="tag">GCP</span>
           </div>
-          <div class="proj-title">Learning Agent</div>
-          <div class="proj-company">NYU Agentic AI Workshop · 2026</div>
-          <p class="proj-desc">Turns "I want to learn X" into a researched study plan, then keeps you on track with
-            check-ins, mastery checks and new-paper alerts. A planner agent drafts from OpenAlex, Open Library and
-            Wikipedia, an internal reviewer checks the plan, and the learner approves every change under rules they
-            set. Every model call, tool call and review round is traced.</p>
-          <div class="proj-footer">
-            <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span
-              class="tag">Multi-agent</span><span class="tag">Tool use</span>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://wcfootballpredictions.com" target="_blank" rel="noopener noreferrer"
+              data-track="work: world cup live">Open the live app →</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="proj-card fade-3" data-cats="ai">
-        <div class="proj-thumb">
-          <img src="assets/screenshot_abe.jpg" alt="Agricultural Business Expert" loading="lazy" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="proj-cat">AI Agents</span>
-            <span class="proj-status s-done">Completed</span>
-          </div>
-          <div class="proj-title">AI Agent for Pi515 Day of Innovation</div>
-          <div class="proj-company">
-            <span class="logo-chip"><img src="assets/pi515.png" alt="Pi515" onerror="this.remove()"></span>
-            Pi515 · Iowa · 2026
-          </div>
-          <p class="proj-desc">Built AI agents and multi-modal systems for Pi515's Day of Innovation, focused on
-            applying practical AI to real problems affecting Iowa communities. Reached the finalist round.</p>
-          <div class="proj-footer">
-            <span class="tag">AI Agents</span><span class="tag">LLMs</span><span class="tag">Python</span><span
-              class="tag">OpenClaw</span>
-            <a class="proj-link" href="https://github.com/lcpizani/ABE/" target="_blank" rel="noopener"
-              data-track="projects: pi515 abe">GitHub →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card fade-3" data-cats="fullstack">
-        <div class="proj-thumb">
-          <img src="assets/screenshot_wc.jpg" alt="World Cup Predictor screenshot" loading="lazy" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="proj-cat">Full-Stack</span>
-            <span class="proj-status s-done">Completed</span>
-          </div>
-          <div class="proj-title">World Cup Predictor</div>
-          <div class="proj-company">Personal Project · 2026</div>
-          <p class="proj-desc">Full-stack private prediction league app for the FIFA World Cup 2026. Friends create
-            leagues, predict exact scorelines, and compete on a live leaderboard. Predictions lock the moment a match
-            goes live.</p>
-          <div class="proj-footer">
-            <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span
-              class="tag">GCP</span><span class="tag">TypeScript</span>
-            <a class="proj-link" href="https://wcfootballpredictions.com" target="_blank" rel="noopener"
-              data-track="projects: world cup predictor">Live app →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="proj-card fade-4" data-cats="ai">
-        <div class="proj-thumb">
-          <img src="assets/screenshot_mm.jpg" alt="Midnight Mystery" loading="lazy" />
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="proj-cat">AI Agents</span>
-            <span class="proj-status s-done">Completed</span>
-          </div>
-          <div class="proj-title">Midnight Mystery</div>
-          <div class="proj-company">
-            <span class="logo-chip"><img src="assets/huggingface.png" alt="Hugging Face" onerror="this.remove()"></span>
-            Hugging Face Hackathon · 2026
-          </div>
-          <p class="proj-desc">AI-driven murder mystery game where a single ~27B model authors the entire case — plot,
-            suspects, clues, and lies — then role-plays every character live as you interrogate them.</p>
-          <div class="proj-footer">
+      <!-- Midnight Mystery -->
+      <article class="pw" id="midnight-mystery" style="--tint:#ECEAF0">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">Hugging Face hackathon</span>
+            <span class="pw-title"><span class="pw-name">Midnight Mystery</span></span>
+            <span class="pw-hook">A murder mystery where the AI writes the case and plays every suspect.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-mm">
+            <span class="pw-shot"><img src="assets/screenshot_mm.jpg" alt="Midnight Mystery case builder"
+                width="1400" height="746" /></span>
+          </span>
+          <p>One model (about 27B parameters) writes the whole case: the plot, the suspects, the clues and the
+            lies. Then it plays every character live while you interrogate them and try to catch the one who's
+            not telling the truth.</p>
+          <p>Every game is a brand new crime.</p>
+          <div class="pd-tags">
             <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Gradio</span><span
               class="tag">Phaser 3</span><span class="tag">Qwen3.5-27B</span>
-            <a class="proj-link" href="https://huggingface.co/spaces/lcpizani/midnight_mystery_space" target="_blank"
-              rel="noopener" data-track="projects: midnight mystery">Hugging Face →</a>
+          </div>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://huggingface.co/spaces/lcpizani/midnight_mystery_space"
+              target="_blank" rel="noopener noreferrer" data-track="work: midnight mystery play">Play it on Hugging Face →</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="proj-card fade-4" data-cats="ml,data">
-        <div class="proj-thumb thumb-text">
-          <div>Top 13% · 451 / 3,462<small>Kaggle 2026 · Brier 0.1287</small></div>
+      <!-- ABE / Pi515 -->
+      <article class="pw" id="abe" style="--tint:#E5EEE7">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">Pi515 Day of Innovation</span>
+            <span class="pw-title"><span class="pw-name">ABE</span></span>
+            <span class="pw-hook">An AI advisor that helps Iowa farmers with the business side of farming.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-abe">
+            <span class="pw-shot"><img src="assets/screenshot_abe.jpg" alt="ABE, the Agricultural Business Expert"
+                width="1400" height="746" /></span>
+          </span>
+          <p>The challenge at Pi515's Day of Innovation was to use AI on real problems in Iowa communities. We built
+            ABE, the Agricultural Business Expert, to help farmers with things like rental rates, crop margins and
+            finding programs they qualify for.</p>
+          <p>We made it to the finals.</p>
+          <div class="pd-tags">
+            <span class="tag">AI Agents</span><span class="tag">LLMs</span><span class="tag">Python</span>
+          </div>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://github.com/lcpizani/ABE/" target="_blank" rel="noopener noreferrer"
+              data-track="work: abe github">See it on GitHub →</a>
+          </div>
         </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="proj-cat">Machine Learning</span>
-            <span class="proj-status s-wip">Ongoing</span>
+      </article>
+
+      <!-- Learning Agent -->
+      <article class="pw" id="learning-agent" style="--tint:#E6EFEB">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2026</span>
+          <span class="pw-main">
+            <span class="pw-meta">NYU Agentic AI Workshop · In progress</span>
+            <span class="pw-title"><span class="pw-name">Learning Agent</span></span>
+            <span class="pw-hook">Tell it what you want to learn. It builds you a study plan, then keeps you
+              honest.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-agent">
+            <span class="pw-shot"><img src="assets/screenshot_learning_agent.jpg"
+                alt="Learning Agent: your study plans, with updates proposed by the agent" width="1600"
+                height="852" /></span>
+          </span>
+          <p>A planner agent drafts a study plan from real sources (OpenAlex, Open Library, Wikipedia), and a
+            reviewer agent pushes back on it before you ever see it. You approve every change.</p>
+          <p>After that it checks in, quizzes you to see what actually stuck, and lets you know when a new paper
+            drops on your topic. Still building this one.</p>
+          <div class="pd-tags">
+            <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span
+              class="tag">Multi-agent</span>
           </div>
-          <div class="proj-title">March Machine Learning Mania</div>
-          <div class="proj-company">
-            <span class="logo-chip"><img src="assets/kaggle.png" alt="Kaggle" onerror="this.remove()"></span>
-            Kaggle Competition · 2024–Present
-          </div>
-          <p class="proj-desc">Kaggle's NCAA tournament prediction challenge. Built BigQuery feature tables from 30+
-            sources, ensembled 5 models, and implemented Monte Carlo simulation. Top 13% in 2026: Brier score 0.1287,
-            451st out of 3,462 teams.</p>
-          <div class="proj-footer">
+        </div>
+      </article>
+
+      <!-- March ML Mania (text only, no picture) -->
+      <article class="pw" id="march-mania" style="--tint:#F7EADC">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2024–26</span>
+          <span class="pw-main">
+            <span class="pw-meta">Kaggle · every March</span>
+            <span class="pw-title"><span class="pw-name">March Machine Learning Mania</span></span>
+            <span class="pw-hook">Every March I rebuild my model for the NCAA tournament. In 2026 it finished in
+              the top 13%.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <p>Kaggle's yearly challenge: predict every game of the NCAA basketball tournament before it starts. My
+            setup pulls from 30+ data sources, blends five models, and runs a lot of simulations of the
+            bracket.</p>
+          <p>In 2026 I finished 451st out of 3,462 teams. Next March, I'm going for higher.</p>
+          <div class="pd-tags">
             <span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">BigQuery</span><span
-              class="tag">Elo Ratings</span><span class="tag">Monte Carlo</span>
-            <a class="proj-link" href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener"
-              data-track="projects: kaggle profile">Kaggle profile →</a>
+              class="tag">Monte Carlo</span>
+          </div>
+          <div class="pd-links">
+            <a class="btn btn-primary" href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener noreferrer"
+              data-track="work: kaggle profile">My Kaggle profile →</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="proj-card fade-4" data-cats="data,ml">
-        <div class="proj-thumb thumb-text">
-          <div>MIA +3.8 W · POR −3.3 W<small>wins gained or lost to the schedule</small></div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-meta">
-            <span class="proj-cat">Data Analysis</span>
-          </div>
-          <div class="proj-title">NBA Schedule Analysis</div>
-          <div class="proj-company">Personal Project · 2024</div>
-          <p class="proj-desc">Analyzed 10 seasons of scheduling data to quantify travel and back-to-back game impact.
-            Built animated US travel maps and home-away streak heatmaps. Key finding: MIA gained 3.8 wins, POR lost 3.3
-            wins due to scheduling (2019–2024).</p>
-          <div class="proj-footer">
+      <!-- NBA Schedule: hidden for now. Remove these comment markers to bring it back.
+      <article class="pw" id="nba-schedule" style="--tint:#E6F2EA">
+        <button class="pw-row" type="button" aria-haspopup="dialog">
+          <span class="pw-when">2024</span>
+          <span class="pw-main">
+            <span class="pw-meta">Personal project</span>
+            <span class="pw-title"><span class="pw-name">NBA Schedule Analysis</span></span>
+            <span class="pw-hook">Does the NBA schedule quietly decide games? A little, yes.</span>
+          </span>
+          <span class="pw-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="pw-detail" hidden>
+          <span class="pw-stage st-nba">
+            <span class="pw-shot"><img src="assets/illus_nba.svg"
+                alt="Illustration of wins gained or lost to the NBA schedule: Miami +3.8, Portland −3.3"
+                width="1400" height="860" /></span>
+          </span>
+          <p>I looked at 10 seasons of travel and back-to-back games to see how much the schedule alone costs a
+            team, and turned it into animated travel maps and home/away streak heatmaps.</p>
+          <p>From 2019 to 2024, Miami gained about 3.8 wins just from its schedule. Portland lost 3.3.</p>
+          <div class="pd-tags">
             <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Plotly</span><span
-              class="tag">Gradient Boosting</span><span class="tag">scikit-learn</span>
+              class="tag">scikit-learn</span>
           </div>
         </div>
-      </div>
+      </article>
+      -->
 
     </div>
 
-    <p class="note-box fade-5">
-      Some work is under NDA or proprietary agreements. See public work on
-      <a href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener">Kaggle</a> and
-      <a href="https://github.com/lcpizani" target="_blank" rel="noopener">GitHub</a>.
-    </p>
-  </div>
+  </main>
+
+  <!-- expanded project window -->
+  <dialog class="pd" aria-labelledby="pd-title">
+    <div class="pd-panel">
+      <button class="pd-close" type="button" aria-label="Close">×</button>
+      <div class="pd-media-slot"></div>
+      <div class="pd-body">
+        <span class="pw-meta pd-meta"></span>
+        <h2 class="pw-title" id="pd-title"></h2>
+        <div class="pd-content"></div>
+      </div>
+    </div>
+  </dialog>
 
   <footer>
     <span>© 2026 Lucas Carbognin Pizani</span>
     <div class="footer-links">
-      <a href="https://linkedin.com/in/lucas-c-pizani" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/lcpizani" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener">Kaggle</a>
-      <a href="https://huggingface.co/lcpizani" target="_blank" rel="noopener">Hugging Face</a>
+      <a href="https://linkedin.com/in/lucas-c-pizani" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/lcpizani" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener noreferrer">Kaggle</a>
+      <a href="https://huggingface.co/lcpizani" target="_blank" rel="noopener noreferrer">Hugging Face</a>
     </div>
     <span class="footer-loc">New York City</span>
   </footer>
 
-  <script>
-    const btns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.proj-card');
-    btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.cat;
-        btns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        cards.forEach(card => {
-          const show = cat === 'all' || card.dataset.cats.split(',').includes(cat);
-          card.style.display = show ? '' : 'none';
-        });
-      });
-    });
-  </script>
+  <script src="projects.js"></script>
   <script src="nav.js"></script>
 </body>
 

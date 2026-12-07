@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="sq" x="85" y="690" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" rx="5" fill="#DCEBE2"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="860" fill="#F6FAF7"/>
+
+  <!-- header -->
+  <text x="60" y="76" font-size="15" font-weight="700" fill="#2F7A52" letter-spacing="2">NBA SCHEDULE ANALYSIS · 2019–2024</text>
+  <text x="60" y="114" font-size="30" font-weight="700" fill="#14231A">Wins gained or lost to the schedule</text>
+
+  <!-- bars card -->
+  <rect x="60" y="150" width="580" height="420" rx="20" fill="#FFFFFF" stroke="#DDE9E1"/>
+  <rect x="349" y="190" width="2" height="340" fill="#C6D6CB"/>
+  <text x="350" y="552" font-size="14" fill="#7C8E82" text-anchor="middle">0</text>
+
+  <text x="96" y="268" font-size="24" font-weight="800" fill="#14231A">MIA</text>
+  <rect x="350" y="230" width="228" height="64" rx="10" fill="#2F9E64"/>
+  <text x="560" y="272" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="end">+3.8</text>
+  <text x="350" y="320" font-size="15" fill="#5E7366">wins gained</text>
+
+  <text x="96" y="428" font-size="24" font-weight="800" fill="#14231A">POR</text>
+  <rect x="152" y="390" width="198" height="64" rx="10" fill="#E0584A"/>
+  <text x="170" y="432" font-size="26" font-weight="800" fill="#FFFFFF">−3.3</text>
+  <text x="350" y="480" font-size="15" fill="#5E7366" text-anchor="end">wins lost</text>
+
+  <!-- travel map card -->
+  <rect x="670" y="150" width="670" height="420" rx="20" fill="#FFFFFF" stroke="#DDE9E1"/>
+  <text x="702" y="192" font-size="14" font-weight="700" fill="#7C8E82" letter-spacing="1.5">TRAVEL, SEASON BY SEASON</text>
+  <!-- dotted ground -->
+  <g fill="#E3EEE7">
+    <circle cx="740" cy="260" r="3"/><circle cx="800" cy="250" r="3"/><circle cx="860" cy="245" r="3"/><circle cx="920" cy="250" r="3"/><circle cx="980" cy="255" r="3"/><circle cx="1040" cy="250" r="3"/><circle cx="1100" cy="240" r="3"/><circle cx="1160" cy="235" r="3"/><circle cx="1220" cy="240" r="3"/>
+    <circle cx="760" cy="320" r="3"/><circle cx="820" cy="315" r="3"/><circle cx="880" cy="310" r="3"/><circle cx="940" cy="310" r="3"/><circle cx="1000" cy="312" r="3"/><circle cx="1060" cy="305" r="3"/><circle cx="1120" cy="300" r="3"/><circle cx="1180" cy="298" r="3"/><circle cx="1240" cy="300" r="3"/>
+    <circle cx="780" cy="380" r="3"/><circle cx="840" cy="378" r="3"/><circle cx="900" cy="375" r="3"/><circle cx="960" cy="378" r="3"/><circle cx="1020" cy="380" r="3"/><circle cx="1080" cy="375" r="3"/><circle cx="1140" cy="370" r="3"/><circle cx="1200" cy="372" r="3"/>
+    <circle cx="820" cy="440" r="3"/><circle cx="880" cy="445" r="3"/><circle cx="940" cy="450" r="3"/><circle cx="1000" cy="448" r="3"/><circle cx="1060" cy="445" r="3"/><circle cx="1120" cy="440" r="3"/><circle cx="1180" cy="450" r="3"/>
+    <circle cx="960" cy="505" r="3"/><circle cx="1020" cy="510" r="3"/><circle cx="1200" cy="510" r="3"/>
+  </g>
+  <!-- long trips (red) and short trips (green) -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M735 240 Q 900 140 1080 270" stroke="#E0584A"/>
+    <path d="M1080 270 Q 1170 190 1250 230" stroke="#E0584A"/>
+    <path d="M1250 230 Q 1300 380 1215 520" stroke="#E0584A"/>
+    <path d="M1215 520 Q 990 560 790 420" stroke="#E0584A" stroke-dasharray="2 9"/>
+    <path d="M1215 520 Q 1180 470 1140 465" stroke="#2F9E64"/>
+    <path d="M1140 465 Q 1180 500 1215 520" stroke="#2F9E64" opacity="0.6"/>
+  </g>
+  <g>
+    <circle cx="735" cy="240" r="9" fill="#E0584A"/>
+    <text x="735" y="222" font-size="15" font-weight="700" fill="#14231A" text-anchor="middle">POR</text>
+    <circle cx="1080" cy="270" r="6" fill="#14231A"/>
+    <circle cx="1250" cy="230" r="6" fill="#14231A"/>
+    <circle cx="790" cy="420" r="6" fill="#14231A"/>
+    <circle cx="1140" cy="465" r="6" fill="#14231A"/>
+    <circle cx="1215" cy="520" r="9" fill="#2F9E64"/>
+    <text x="1215" y="550" font-size="15" font-weight="700" fill="#14231A" text-anchor="middle">MIA</text>
+  </g>
+
+  <!-- back-to-back calendar -->
+  <rect x="60" y="600" width="1280" height="220" rx="20" fill="#FFFFFF" stroke="#DDE9E1"/>
+  <text x="85" y="648" font-size="14" font-weight="700" fill="#7C8E82" letter-spacing="1.5">ONE SEASON, 82 GAMES</text>
+  <g font-size="14" fill="#5E7366">
+    <rect x="1040" y="634" width="16" height="16" rx="4" fill="#F08A3C"/>
+    <text x="1064" y="647">back-to-back</text>
+    <rect x="1180" y="634" width="16" height="16" rx="4" fill="#DCEBE2"/>
+    <text x="1204" y="647">rest day</text>
+  </g>
+  <rect x="85" y="690" width="1230" height="54" fill="url(#sq)"/>
+  <g fill="#F08A3C">
+    <rect x="175" y="690" width="24" height="24" rx="5"/><rect x="205" y="690" width="24" height="24" rx="5"/>
+    <rect x="415" y="690" width="24" height="24" rx="5"/><rect x="445" y="690" width="24" height="24" rx="5"/>
+    <rect x="655" y="690" width="24" height="24" rx="5"/><rect x="685" y="690" width="24" height="24" rx="5"/>
+    <rect x="985" y="690" width="24" height="24" rx="5"/><rect x="1015" y="690" width="24" height="24" rx="5"/>
+    <rect x="265" y="720" width="24" height="24" rx="5"/><rect x="295" y="720" width="24" height="24" rx="5"/>
+    <rect x="535" y="720" width="24" height="24" rx="5"/><rect x="565" y="720" width="24" height="24" rx="5"/>
+    <rect x="895" y="720" width="24" height="24" rx="5"/><rect x="925" y="720" width="24" height="24" rx="5"/>
+    <rect x="1165" y="720" width="24" height="24" rx="5"/><rect x="1195" y="720" width="24" height="24" rx="5"/>
+  </g>
+  <text x="85" y="786" font-size="15" fill="#5E7366">10 seasons of travel distance, rest days and back-to-backs, turned into wins.</text>
+</svg>

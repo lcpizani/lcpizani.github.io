@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="snap">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRBLCZBWV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-XKRBLCZBWV');
-  </script>
+  <script src="site-head.js"></script>
   <title>About — Lucas Pizani</title>
   <meta name="description"
-    content="About Lucas Pizani: MS Data Science student at NYU, Summa Cum Laude graduate of St. Ambrose University in Data Science & Analytics and Mathematics." />
+    content="About Lucas Pizani: from São Paulo to college soccer in Iowa to an MS in Data Science at NYU. Work, education, skills and life outside work." />
+  <link rel="canonical" href="https://lcpizani.github.io/about.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lucas Pizani" />
   <meta property="og:title" content="About — Lucas Pizani" />
   <meta property="og:description"
-    content="MS Data Science student at NYU who likes owning the full ML pipeline, from messy data to production." />
+    content="From São Paulo to college soccer in Iowa to data science at NYU." />
   <meta property="og:url" content="https://lcpizani.github.io/about.html" />
   <meta property="og:image" content="https://lcpizani.github.io/assets/profile_hero.jpg" />
   <meta name="twitter:card" content="summary" />
@@ -31,175 +29,631 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .about-grid {
+    /* ── FULL-SCREEN SECTIONS ──
+       "proximity" snapping settles on a section when you stop near one,
+       but never fights your scroll the way "mandatory" does. */
+    html.snap {
+      scroll-snap-type: y proximity;
+      scroll-padding-top: 0;
+    }
+
+    .slide {
+      min-height: 100vh;
+      min-height: 100svh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 104px 2rem 72px;
+      position: relative;
+    }
+
+    .slide + .slide {
+      border-top: 1px solid var(--border);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* gentle fade-in the first time a section is reached (no movement) */
+    .js .rv {
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      transition-delay: calc(var(--d, 0) * 80ms);
+    }
+
+    .js .slide.in .rv {
+      opacity: 1;
+    }
+
+    /* ── SIDE DOTS ── */
+    .dots {
+      position: fixed;
+      right: 1.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      list-style: none;
+    }
+
+    .dots a {
+      position: relative;
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-2);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dots a:hover {
+      transform: scale(1.3);
+    }
+
+    .dots a.on {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    .dots a span {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .dots a:hover span,
+    .dots a:focus-visible span,
+    .dots a.on span {
+      opacity: 1;
+    }
+
+    /* ── INTRO: text left, photo right ── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    #intro h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      margin-bottom: 2rem;
+    }
+
+    .intro-lead {
+      font-size: clamp(1.12rem, 1.6vw, 1.28rem);
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 520px;
+    }
+
+    .intro-lead + .intro-lead {
+      margin-top: 1.1rem;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: 0 3rem;
+      margin-top: 2.6rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+      max-width: 560px;
+    }
+
+    .facts dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-2);
+      margin-bottom: 0.35rem;
+    }
+
+    .facts dd {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .avatar {
+      width: clamp(240px, 27vw, 340px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 0 8px var(--surface), 0 0 0 9px var(--border), 0 30px 60px -28px rgba(17, 20, 24, 0.5);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+      display: block;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 1.8rem;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scroll-cue::after {
+      content: '';
+      width: 1.5px;
+      height: 28px;
+      background: currentColor;
+      animation: cue 1.8s ease-in-out infinite;
+      transform-origin: top;
+    }
+
+    @keyframes cue {
+      0% { transform: scaleY(0); opacity: 1; }
+      60% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+
+    /* ── WORK / EDUCATION ── */
+    .split {
       display: grid;
       grid-template-columns: 280px 1fr;
-      gap: 5rem;
+      gap: 4rem;
       align-items: start;
+    }
+
+    .split-head h2,
+    .big-head {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .split-head h2 {
       margin-bottom: 1rem;
     }
 
-    .about-photo {
-      position: sticky;
-      top: 96px;
-    }
-
-    .about-photo img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      display: block;
-      margin-bottom: 1rem;
-    }
-
-    .about-photo-meta {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .about-photo-meta strong {
+    .split-head p {
       font-size: 1.05rem;
-      color: var(--ink);
-      font-weight: 600;
-      display: block;
-      margin-bottom: 0.6rem;
+      color: var(--muted);
+      max-width: 240px;
     }
 
-    .meta-org {
+    /* ── TIMELINE ── */
+    .tl {
+      list-style: none;
+    }
+
+    .tl-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.8rem;
+      padding-bottom: 3rem;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    /* the line connecting each stop to the next */
+    .tl-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 29px;
+      top: 60px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(var(--border-2), var(--border));
+    }
+
+    .tl-node {
+      position: relative;
+      z-index: 1;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border-2);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 0 6px var(--bg);
     }
 
-    .meta-org .logo-chip {
-      --chip: 24px;
+    .tl-node img {
+      width: 62%;
+      height: 62%;
+      object-fit: contain;
+      display: block;
     }
 
-    .info-val .logo-chip {
-      --chip: 22px;
-      margin-right: 0.4rem;
+    .tl-node.big img {
+      width: 86%;
+      height: 86%;
     }
 
-    .about-text .lead {
-      font-size: 1.15rem;
+    .tl-node.fill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tl-item.now .tl-node {
+      border: 2px solid var(--accent);
+    }
+
+    /* the "up next" stop: open, dashed, still being written */
+    .tl-item.next {
+      padding-bottom: 2.4rem;
+    }
+
+    .tl-item.next .tl-node {
+      background: var(--bg);
+      border: 2px dashed var(--border-2);
+    }
+
+    .tl-item.next::before {
+      background: repeating-linear-gradient(var(--border-2) 0 6px, transparent 6px 12px) !important;
+    }
+
+    .tl-item.next .tl-role {
+      color: var(--muted);
+    }
+
+    .tl-item.next .tl-line {
+      color: var(--muted);
+    }
+
+    .tl-pulse {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.8); opacity: 0.55; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tl-pulse { animation: none; }
+    }
+
+    .tl-when {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 0.45rem;
+      margin-bottom: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    .tl-now {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-dim);
+    }
+
+    .tl-role {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-transform: none;
+      line-height: 1.3;
       color: var(--ink);
-      line-height: 1.7;
-      margin-bottom: 1.2rem;
+      margin: 0 0 0.2rem;
     }
 
-    .about-text p {
+    .tl-org {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .tl-line {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 600px;
+    }
+
+    .highlights {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+    }
+
+    .highlights li {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: var(--surface-2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .highlights li.star {
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tl details {
+      margin-top: 0.7rem;
+    }
+
+    .tl summary {
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tl summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tl summary::after {
+      content: '+';
+      font-size: 1.05rem;
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+
+    .tl details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .tl details ul {
+      margin-top: 0.7rem;
+      padding-left: 1.1rem;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ── SKILLS ── */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .skill-col {
+      border-top: 2px solid var(--ink);
+      padding-top: 1.1rem;
+    }
+
+    .skill-col h3 {
+      margin-bottom: 0.8rem;
+    }
+
+    .skill-col ul {
+      list-style: none;
+    }
+
+    .skill-col li {
+      font-size: 1.08rem;
+      color: var(--ink);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-col li:last-child {
+      border-bottom: none;
+    }
+
+    /* ── OFF THE CLOCK ── */
+    .clock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5rem;
+      margin-top: 3rem;
+    }
+
+    .clock-word {
+      text-transform: none;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
       margin-bottom: 1rem;
     }
 
-    /* info list */
-    .info-list {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--border);
+    .clock-word span {
+      color: var(--accent);
     }
 
-    .info-row {
-      display: flex;
-      gap: 2rem;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
-      align-items: baseline;
+    .clock p {
+      font-size: 1.05rem;
+      color: var(--ink-2);
+      line-height: 1.7;
     }
 
-    .info-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted-2);
-      width: 120px;
-      flex-shrink: 0;
-    }
-
-    .info-val {
-      font-size: 0.95rem;
-      color: var(--ink);
-      min-width: 0;
-    }
-
-    /* honors */
-    .honors-list {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--border);
-    }
-
-    .honor-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .honor-name {
-      font-size: 0.95rem;
-      color: var(--ink);
-    }
-
-    .honor-year {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--muted-2);
-      white-space: nowrap;
-    }
-
-    /* beyond */
-    .beyond-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    .beyond-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    .bc-title {
+    .clock p a {
+      color: var(--accent);
       font-weight: 600;
-      font-size: 1.1rem;
-      color: var(--ink);
-      margin-bottom: 0.4rem;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
     }
 
-    .bc-body {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.65;
+    .clock p a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding-bottom: 0;
+    }
+
+    #contact .slide-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 720px;
+      text-align: center;
+    }
+
+    #contact p {
+      font-size: 1.2rem;
+      color: var(--ink-2);
+      margin: 1.4rem auto 2.2rem;
+      max-width: 520px;
+    }
+
+    #contact .invite-actions {
+      justify-content: center;
+    }
+
+    #contact footer {
+      margin: 0 -2rem;
+    }
+
+    @media (max-width: 980px) {
+      .skills {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.2rem 2rem;
+      }
     }
 
     @media (max-width: 900px) {
-      .about-grid {
+      .intro-grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 2.5rem;
       }
 
-      .about-photo {
-        position: static;
-        max-width: 320px;
+      .avatar {
+        order: -1;
+        width: 200px;
       }
 
-      .beyond-grid {
+      .split {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+      }
+
+      .split-head p {
+        max-width: none;
+      }
+
+      .clock {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+      }
+
+      .dots {
+        display: none;
+      }
+    }
+
+    /* small screens: free scrolling, sections just stack */
+    @media (max-width: 760px), (max-height: 640px) {
+      html.snap {
+        scroll-snap-type: none;
+      }
+
+      .slide {
+        min-height: auto;
+        padding: 88px 1.25rem 64px;
+      }
+
+      #intro {
+        min-height: 100svh;
+      }
+
+      .scroll-cue {
+        display: none;
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+
+      #contact footer {
+        margin: 0 -1.25rem;
+      }
+
+      .tl-item {
+        grid-template-columns: 44px 1fr;
+        gap: 1.1rem;
+        padding-bottom: 2.4rem;
+      }
+
+      .tl-item:not(:last-child)::before {
+        left: 21px;
+        top: 44px;
+      }
+
+      .tl-node {
+        width: 44px;
+        height: 44px;
+      }
+
+      .tl-when {
+        padding-top: 0.2rem;
+        flex-wrap: wrap;
+      }
+
+      .tl-role {
+        font-size: 1.15rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .skills {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 560px) {
-      .info-row {
-        flex-direction: column;
-        gap: 0.2rem;
+    @media (prefers-reduced-motion: reduce) {
+      .js .rv {
+        opacity: 1;
       }
     }
   </style>
@@ -210,14 +664,12 @@
     <a class="nav-brand" href="index.html">
       <span class="nav-name">Lucas Pizani</span>
       <span class="nav-sep">|</span>
-      <span class="nav-role">ML Engineer / Data Scientist</span>
+      <span class="nav-role">Data Science & ML</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="about.html" class="active">About</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="experience.html">Experience</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html" class="active" aria-current="page">About</a></li>
     </ul>
     <button class="nav-burger" aria-label="Toggle menu" aria-expanded="false">
       <span></span>
@@ -226,111 +678,255 @@
     </button>
   </nav>
 
-  <div class="page">
-    <p class="eyebrow fade">About</p>
-    <h1 class="fade-2" style="margin-bottom:3rem;">Who I am</h1>
+  <ul class="dots" aria-label="Sections">
+    <li><a href="#intro" class="on" aria-current="true"><span>Intro</span></a></li>
+    <li><a href="#work"><span>Work</span></a></li>
+    <li><a href="#education"><span>Education</span></a></li>
+    <li><a href="#skills"><span>Skills</span></a></li>
+    <li><a href="#life"><span>Off the clock</span></a></li>
+    <li><a href="#contact"><span>Let's talk</span></a></li>
+  </ul>
 
-    <div class="about-grid">
-      <div class="about-photo fade-3">
-        <img src="assets/profile_pic.jpeg" alt="Lucas Pizani" width="768" height="1024" />
-        <div class="about-photo-meta">
-          <strong>Lucas Carbognin Pizani</strong>
-          <div class="meta-org">
-            <span class="logo-chip"><img src="assets/nyu.png" alt="NYU" onerror="this.remove()"
-                style="transform: scale(1.4);"></span>
-            <span>NYU · MS Data Science (2026–2028)</span>
+  <main>
+    <!-- ── INTRO ── -->
+    <section class="slide in" id="intro">
+      <div class="slide-inner intro-grid">
+        <div>
+          <h1 class="rv">About me</h1>
+          <p class="intro-lead rv" style="--d:1">I grew up in São Paulo, Brazil, and came to the U.S. to play college
+            soccer at St. Ambrose University in Iowa.</p>
+          <p class="intro-lead rv" style="--d:2">Four years and a double major in Data Science and Mathematics later,
+            I moved to New York for my Master's at NYU.</p>
+          <dl class="facts rv" style="--d:3">
+            <div>
+              <dt>Based in</dt>
+              <dd>New York</dd>
+            </div>
+            <div>
+              <dt>From</dt>
+              <dd>São Paulo, Brazil</dd>
+            </div>
+            <div>
+              <dt>Speaks</dt>
+              <dd>English, Português, Español</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="avatar rv" style="--d:1">
+          <img src="assets/profile_pic.jpeg" alt="Lucas Pizani" width="768" height="1024" />
+        </div>
+      </div>
+      <a class="scroll-cue" href="#work">Scroll</a>
+    </section>
+
+    <!-- ── WORK ── -->
+    <section class="slide" id="work">
+      <div class="slide-inner split">
+        <div class="split-head rv">
+          <h2>Work</h2>
+          <p>Where I've learned the most: shipping things real people use.</p>
+        </div>
+        <ol class="tl">
+          <li class="tl-item next rv" style="--d:1">
+            <span class="tl-node" aria-hidden="true"><span class="tl-pulse"></span></span>
+            <div>
+              <div class="tl-when">Summer 2027 <span class="tl-now">Up next</span></div>
+              <h3 class="tl-role">Next chapter</h3>
+              <p class="tl-line">Something new is on the way. More soon.</p>
+            </div>
+          </li>
+
+          <li class="tl-item rv" style="--d:2">
+            <span class="tl-node big"><img src="assets/karrera-ai.png" alt="Karrera AI" /></span>
+            <div>
+              <div class="tl-when">Jun 2025 – Aug 2026</div>
+              <h3 class="tl-role">Machine Learning &amp; Data Science Intern</h3>
+              <div class="tl-org">Karrera AI · Remote from São Paulo</div>
+              <p class="tl-line">I built the search behind the platform, from cleaning up hundreds of thousands of
+                messy skill entries to shipping the service that answers real queries.</p>
+              <details>
+                <summary>More detail</summary>
+                <ul>
+                  <li>Clustered 260K+ entries with MinHash + HDBSCAN, cutting redundancy by 70%.</li>
+                  <li>Trained PyTorch classifiers across 312 professional categories.</li>
+                  <li>Built the search layer: FastAPI + PostgreSQL with fuzzy matching and a two-stage hybrid
+                    retrieval and reranking pipeline, deployed on GCP with Docker.</li>
+                  <li>Vector search with ChromaDB and SBERT embeddings.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+
+          <li class="tl-item rv" style="--d:3">
+            <span class="tl-node fill"><img src="assets/noonapp.jpeg" alt="Noon App" /></span>
+            <div>
+              <div class="tl-when">Jun – Aug 2024</div>
+              <h3 class="tl-role">AI &amp; Data Science Intern</h3>
+              <div class="tl-org">Noon App</div>
+              <p class="tl-line">Helped design UP, a professional identity platform, and built the knowledge graphs
+                behind its AI assistant.</p>
+              <details>
+                <summary>More detail</summary>
+                <ul>
+                  <li>Co-designed UP, a decentralized platform focused on understanding skills and careers.</li>
+                  <li>Engineered knowledge graphs and social graphs to structure professional data.</li>
+                  <li>Built the data collection and storage behind the assistant's training and personalization.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── EDUCATION ── -->
+    <section class="slide" id="education">
+      <div class="slide-inner split">
+        <div class="split-head rv">
+          <h2>Education</h2>
+          <p>From São Paulo to Iowa to New York.</p>
+        </div>
+        <ol class="tl">
+          <li class="tl-item now rv" style="--d:1">
+            <span class="tl-node big"><img src="assets/nyu.png" alt="NYU" /></span>
+            <div>
+              <div class="tl-when">2026 – 2028 <span class="tl-now">Now</span></div>
+              <h3 class="tl-role">M.S. in Data Science</h3>
+              <div class="tl-org">New York University · Center for Data Science</div>
+              <p class="tl-line">Probability, statistics, computational cognitive modeling and the Agentic AI
+                Workshop, plus my first datathon win.</p>
+              <ul class="highlights">
+                <li class="star">Winner, IBM Z Datathon at NYU</li>
+                <li class="star">1st place, AI Excellence Award (Americas)</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="tl-item rv" style="--d:2">
+            <span class="tl-node"><img src="assets/sau.png" alt="St. Ambrose University" /></span>
+            <div>
+              <div class="tl-when">2022 – 2026</div>
+              <h3 class="tl-role">B.S. Data Science &amp; Analytics + B.S. Mathematics</h3>
+              <div class="tl-org">St. Ambrose University · Davenport, Iowa</div>
+              <p class="tl-line">Minors in Computer Science and Statistics, four years of varsity soccer, and a
+                part-time job at the campus dining hall.</p>
+              <ul class="highlights">
+                <li class="star">Summa Cum Laude</li>
+                <li>Pi Mu Epsilon</li>
+                <li>Pi515 finalist</li>
+                <li>NAIA Scholar-Athlete</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── SKILLS ── -->
+    <section class="slide" id="skills">
+      <div class="slide-inner">
+        <h2 class="big-head rv">Skills</h2>
+        <div class="skills">
+          <div class="skill-col rv" style="--d:1">
+            <h3>Languages</h3>
+            <ul>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>R</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>Java</li>
+            </ul>
           </div>
-          <div class="meta-org">
-            <span class="logo-chip"><img src="assets/sau.png" alt="St. Ambrose" onerror="this.remove()"></span>
-            <span>St. Ambrose University · B.S. 2026</span>
+          <div class="skill-col rv" style="--d:2">
+            <h3>ML &amp; AI</h3>
+            <ul>
+              <li>PyTorch</li>
+              <li>scikit-learn</li>
+              <li>XGBoost</li>
+              <li>Sentence Transformers</li>
+              <li>LangGraph &amp; LangChain</li>
+              <li>Ollama</li>
+            </ul>
+          </div>
+          <div class="skill-col rv" style="--d:3">
+            <h3>Data</h3>
+            <ul>
+              <li>PostgreSQL</li>
+              <li>BigQuery</li>
+              <li>ChromaDB</li>
+              <li>Pandas &amp; NumPy</li>
+              <li>NetworkX</li>
+              <li>Plotly &amp; Looker Studio</li>
+            </ul>
+          </div>
+          <div class="skill-col rv" style="--d:4">
+            <h3>Building &amp; cloud</h3>
+            <ul>
+              <li>FastAPI</li>
+              <li>Next.js</li>
+              <li>Docker</li>
+              <li>GCP</li>
+              <li>AWS</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="about-text fade-3">
-        <p class="lead">I am an M.S. in Data Science student at NYU's Center for Data Science. I grew up in São Paulo,
-          Brazil, came to the United States to play college soccer, and studied Data Science and Mathematics at
-          St. Ambrose University.</p>
-        <p>Most of my work is building machine learning into products people use. At Karrera AI I built the search
-          behind the platform, and on my own I built a World Cup prediction app for leagues of friends. I care about
-          the whole path, from cleaning messy data to keeping a model honest once it ships.</p>
-        <p>Right now I'm most interested in AI agents and LLM apps that stay grounded in real sources, like the
-          learning agent I'm building at NYU and an advisory agent I co-built for farmers in Iowa. I also keep coming
-          back to forecasting and sports analytics, which is why I rebuild a model for Kaggle's March Machine Learning
-          Mania every year.</p>
-
-        <div class="divider"></div>
-
-        <h3>Details</h3>
-        <div class="info-list fade-4">
-          <div class="info-row"><span class="info-label">Location</span><span class="info-val">New York City, NY</span>
+    <!-- ── OFF THE CLOCK ── -->
+    <section class="slide" id="life">
+      <div class="slide-inner">
+        <h2 class="big-head rv">Off the clock</h2>
+        <div class="clock">
+          <div class="rv" style="--d:1">
+            <h3 class="clock-word">Soccer<span>.</span></h3>
+            <p>I've played my whole life, including four years as a starting defender and captain at St. Ambrose.</p>
           </div>
-          <div class="info-row"><span class="info-label">From</span><span class="info-val">São Paulo, SP, Brazil</span>
+          <div class="rv" style="--d:2">
+            <h3 class="clock-word">Drums<span>.</span></h3>
+            <p>12+ years behind the kit. With my band Quadriciclo I played 30+ shows in São Paulo, including
+              <a href="https://www.youtube.com/watch?v=wMdNq90fZb8" target="_blank" rel="noopener noreferrer"
+                data-track="about: nando reis video">a TV appearance with Nando Reis</a>.</p>
           </div>
-          <div class="info-row"><span class="info-label">Graduate</span><span class="info-val">
-              <span class="logo-chip"><img src="assets/nyu.png" alt="NYU" onerror="this.remove()"
-                  style="transform: scale(1.4);"></span>
-              M.S. Data Science, NYU Center for Data Science, May 2028</span></div>
-          <div class="info-row"><span class="info-label">Degree</span><span class="info-val">
-              <span class="logo-chip"><img src="assets/sau.png" alt="St. Ambrose" onerror="this.remove()"></span>
-              B.S. Data Science & Analytics + B.S. Mathematics, St. Ambrose University, May 2026</span></div>
-          <div class="info-row"><span class="info-label">Minors</span><span class="info-val">Computer Science ·
-              Statistics</span></div>
-          <div class="info-row"><span class="info-label">Languages</span><span class="info-val">English (fluent) ·
-              Portuguese (native) · Spanish (conversational)</span></div>
-          <div class="info-row"><span class="info-label">Expertise</span><span class="info-val">Machine Learning ·
-              Neural Networks · Python · Feature Engineering</span></div>
+          <div class="rv" style="--d:3">
+            <h3 class="clock-word">Travel<span>.</span></h3>
+            <p>I'm in love with traveling, and there's always a next trip being planned somewhere in my head.</p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="divider"></div>
-
-    <h3 class="fade-4">Honors & Awards</h3>
-    <div class="honors-list fade-4">
-      <div class="honor-row"><span class="honor-name">Summa Cum Laude, St. Ambrose University</span><span
-          class="honor-year">2026</span></div>
-      <div class="honor-row"><span class="honor-name">Pi Mu Epsilon Mathematics Honor Society</span><span
-          class="honor-year">2025–2026</span></div>
-      <div class="honor-row"><span class="honor-name">Dean's List, St. Ambrose University</span><span
-          class="honor-year">2022–2026</span></div>
-      <div class="honor-row"><span class="honor-name">NAIA Daktronics Scholar-Athlete, CCAC All-Academic Team and CSC
-          Academic All-District Team (soccer)</span><span class="honor-year">2023 & 2024</span></div>
-      <div class="honor-row"><span class="honor-name">Silver Medal, Kangourou sans Frontières (AKSF)</span><span
-          class="honor-year">2021</span></div>
-    </div>
-
-    <div class="divider"></div>
-
-    <h3 class="fade-5">Beyond the work</h3>
-    <div class="beyond-grid fade-5">
-      <div class="beyond-card">
-        <div class="bc-title">Varsity Soccer Captain</div>
-        <div class="bc-body">Starting defender and team captain at St. Ambrose (2022–2026).</div>
+    <!-- ── LET'S TALK ── -->
+    <section class="slide" id="contact">
+      <div class="slide-inner">
+        <h2 class="big-head rv">Let's talk</h2>
+        <p class="rv" style="--d:1">If you want to talk ML, data science, or just soccer and music, come say hi.
+          LinkedIn is the best place to find me.</p>
+        <div class="invite-actions rv" style="--d:2">
+          <a class="btn btn-primary" href="https://linkedin.com/in/lucas-c-pizani" target="_blank" rel="noopener noreferrer"
+            data-track="about: invite linkedin">Say hi on LinkedIn</a>
+          <a class="btn btn-outline" href="https://github.com/lcpizani" target="_blank" rel="noopener noreferrer"
+            data-track="about: invite github">GitHub</a>
+          <a class="btn btn-outline" href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener noreferrer"
+            data-track="about: invite kaggle">Kaggle</a>
+        </div>
       </div>
-      <div class="beyond-card">
-        <div class="bc-title">Drummer</div>
-        <div class="bc-body">Drummer for Quadriciclo, with 30+ live performances in São Paulo, including a TV appearance on
-          The Live Show featuring Nando Reis.</div>
-      </div>
-      <div class="beyond-card">
-        <div class="bc-title">Seja Futuro NGO</div>
-        <div class="bc-body">Member of a Brazilian digital community focused on income distribution and critical
-          thinking (2020–2022).</div>
-      </div>
-    </div>
-  </div>
+      <footer>
+        <span>© 2026 Lucas Carbognin Pizani</span>
+        <div class="footer-links">
+          <a href="https://linkedin.com/in/lucas-c-pizani" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/lcpizani" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener noreferrer">Kaggle</a>
+          <a href="https://huggingface.co/lcpizani" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        </div>
+        <span class="footer-loc">New York City</span>
+      </footer>
+    </section>
+  </main>
 
-  <footer>
-    <span>© 2026 Lucas Carbognin Pizani</span>
-    <div class="footer-links">
-      <a href="https://linkedin.com/in/lucas-c-pizani" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/lcpizani" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://kaggle.com/lucascarbogninpizani" target="_blank" rel="noopener">Kaggle</a>
-      <a href="https://huggingface.co/lcpizani" target="_blank" rel="noopener">Hugging Face</a>
-    </div>
-    <span class="footer-loc">New York City</span>
-  </footer>
+  <script src="about.js"></script>
   <script src="nav.js"></script>
 </body>
 
