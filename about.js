@@ -7,6 +7,13 @@
   var slides = document.querySelectorAll('.slide');
   var dots = document.querySelectorAll('.dots a');
 
+  // Timelines reveal oldest-first: number each stop from the bottom up.
+  document.querySelectorAll('.tl').forEach(function (tl) {
+    var items = tl.querySelectorAll('.tl-item');
+    items.forEach(function (li, i) { li.style.setProperty('--k', items.length - 1 - i); });
+  });
+  document.documentElement.classList.add('tl-ready');
+
   function reveal(slide) { slide.classList.add('in'); }
 
   function light(slide) {

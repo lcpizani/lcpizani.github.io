@@ -25,9 +25,67 @@
   --amber:     #8A5300;
   --amber-dim: rgba(138, 83, 0, 0.09);
 
+  /* ── Theme-dependent extras ── */
+  --on-accent:     #FFFFFF;            /* text on an accent-colored button */
+  --nav-bg:        rgba(250, 250, 250, 0.92);
+  --tint-strength: 100%;               /* how much of a project's tint shows on hover */
+
   /* ── Fonts ── */
   --font-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  color-scheme: light;
+}
+
+/* ── DARK THEME ──
+   Used when the visitor picks it (data-theme="dark", set by site-head.js),
+   or when their device is in dark mode and they haven't picked light.
+   The two blocks below must stay identical. */
+:root[data-theme="dark"] {
+  --bg:        #0E1116;
+  --surface:   #161A21;
+  --surface-2: #1D222B;
+  --ink:       #F1F3F6;
+  --ink-2:     #C8CDD5;
+  --muted:     #9AA3AE;
+  --muted-2:   #8C95A1;
+  --border:    #262C35;
+  --border-2:  #3A424D;
+  --accent:       #7D95FF;
+  --accent-hover: #9AADFF;
+  --accent-dim:   rgba(125, 149, 255, 0.14);
+  --green:     #4CC38A;
+  --green-dim: rgba(76, 195, 138, 0.14);
+  --amber:     #E8B04B;
+  --amber-dim: rgba(232, 176, 75, 0.14);
+  --on-accent:     #0B0F1A;
+  --nav-bg:        rgba(14, 17, 22, 0.88);
+  --tint-strength: 6%;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0E1116;
+    --surface:   #161A21;
+    --surface-2: #1D222B;
+    --ink:       #F1F3F6;
+    --ink-2:     #C8CDD5;
+    --muted:     #9AA3AE;
+    --muted-2:   #8C95A1;
+    --border:    #262C35;
+    --border-2:  #3A424D;
+    --accent:       #7D95FF;
+    --accent-hover: #9AADFF;
+    --accent-dim:   rgba(125, 149, 255, 0.14);
+    --green:     #4CC38A;
+    --green-dim: rgba(76, 195, 138, 0.14);
+    --amber:     #E8B04B;
+    --amber-dim: rgba(232, 176, 75, 0.14);
+    --on-accent:     #0B0F1A;
+    --nav-bg:        rgba(14, 17, 22, 0.88);
+    --tint-strength: 6%;
+    color-scheme: dark;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,7 +114,7 @@ a { color: inherit; text-decoration: none; }
 /* ── NAV ── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(250, 250, 250, 0.92);
+  background: var(--nav-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
@@ -153,7 +211,7 @@ p { color: var(--ink-2); line-height: 1.75; font-size: 1rem; }
 }
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 .btn-primary:hover {
@@ -282,6 +340,36 @@ nav.nav-open .nav-burger span:nth-child(1) { transform: translateY(6.5px) rotate
 nav.nav-open .nav-burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
+/* ── THEME SWITCH (nav.js) ── */
+.nav-links { margin-left: auto; }
+.theme-toggle {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  margin-left: 0.6rem;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s, border-color 0.15s;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink); }
+.theme-toggle svg { width: 17px; height: 17px; }
+/* show the moon in light mode (switch to dark), the sun in dark mode */
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
+/* colors cross-fade when switching (only while switching, see nav.js) */
+html.theme-switching, html.theme-switching * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+}
+
 /* ── MOBILE MENU DROPDOWN ── */
 @media (max-width: 768px) {
   nav {
@@ -294,6 +382,7 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
   .nav-role, .nav-sep { display: none; }
   .nav-links { display: none; }
   .nav-burger { display: flex; }
+  .theme-toggle { margin-left: auto; margin-right: 0.5rem; width: 40px; height: 40px; }
 
   nav.nav-open .nav-links {
     display: flex;
@@ -457,7 +546,8 @@ nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotat
   width: 40px; height: 40px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   color: var(--ink);
   font-size: 1.3rem;
@@ -495,7 +585,10 @@ html.pd-lock { overflow: hidden; }
   transition: background 0.3s ease;
 }
 .pw-row:hover,
-.pw-row:focus-visible { background: var(--tint, var(--surface-2)); }
+.pw-row:focus-visible {
+  background: var(--surface-2);
+  background: color-mix(in srgb, var(--tint, var(--surface-2)) var(--tint-strength), var(--surface-2));
+}
 .pw-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .pw-when {
@@ -530,7 +623,7 @@ html.pd-lock { overflow: hidden; }
 .pw-row:hover .pw-arrow {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--bg);
   transform: rotate(-45deg);
 }
 

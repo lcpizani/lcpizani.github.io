@@ -35,3 +35,31 @@
     });
   });
 })();
+
+// Light/dark theme switch. The choice is remembered on this device.
+(function () {
+  var btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  var root = document.documentElement;
+  var deviceDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : deviceDark.matches;
+  }
+  function label() {
+    btn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.classList.add('theme-switching');
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (err) { /* not saved, still switches */ }
+    label();
+    setTimeout(function () { root.classList.remove('theme-switching'); }, 350);
+  });
+
+  if (deviceDark.addEventListener) deviceDark.addEventListener('change', label);
+  label();
+})();
