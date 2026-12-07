@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
   <style>
     /* ── HERO (centered, big) ── */
     .hero {
@@ -235,7 +235,7 @@
       </p>
 
       <div class="hero-ctas rv" style="--d:1">
-        <a class="btn btn-primary" href="projects.html" data-track="hero: see my work">See what I've built →</a>
+        <a class="btn btn-primary" href="projects.html" data-track="hero: see my work">See what I've built <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-outline" href="https://linkedin.com/in/lucas-c-pizani" target="_blank" rel="noopener noreferrer"
           data-track="hero: say hi linkedin">Say hi on LinkedIn</a>
       </div>
@@ -306,11 +306,14 @@
             <span class="pw-shot"><img loading="lazy" src="assets/screenshot_evac.jpg" alt="Time to Safety flood evacuation planner"
                 width="1400" height="787" /></span>
           </span>
+          <h3 class="pd-label">The idea</h3>
           <p>A flash flood gives people minutes, not hours. Our tool takes a single upstream flood report and works
             out, village by village, when the water arrives and how long people need to walk to high ground. It
             even flags which bridges not to cross.</p>
+          <h3 class="pd-label">The real test</h3>
           <p>We tested it on a real flood from October 2026. The official warning went out at 06:40, too late for
             1,456 people. A warning at 03:30 would have reached every one of them in time.</p>
+          <h3 class="pd-label">How it went</h3>
           <p>We built it as Team Latinos for the IBM Z Datathon, running on an IBM z17. We won at NYU and took
             1st place for AI Excellence in the Americas.</p>
           <div class="pd-tags">
@@ -319,7 +322,7 @@
           </div>
           <div class="pd-links">
             <a class="btn btn-primary" href="https://github.com/larubiano0/evac-ai" target="_blank" rel="noopener noreferrer"
-              data-track="work: time to safety github">See it on GitHub →</a>
+              data-track="work: time to safety github">See it on GitHub <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
         </div>
       </article>
@@ -341,7 +344,9 @@
             <span class="pw-shot"><img loading="lazy" src="assets/screenshot_wc.jpg" alt="World Cup Predictor dashboard"
                 width="1400" height="746" /></span>
           </span>
+          <h3 class="pd-label">Why I built it</h3>
           <p>Soccer and building things in the same project, so this one was bound to happen.</p>
+          <h3 class="pd-label">How it works</h3>
           <p>You create a private league with your friends, predict the exact score of every match, and watch the
             leaderboard move as the games play out. Predictions lock the second a match kicks off, so no
             last-minute changes.</p>
@@ -351,7 +356,7 @@
           </div>
           <div class="pd-links">
             <a class="btn btn-primary" href="https://wcfootballpredictions.com" target="_blank" rel="noopener noreferrer"
-              data-track="work: world cup live">Open the live app →</a>
+              data-track="work: world cup live">Open the live app <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
         </div>
       </article>
@@ -372,6 +377,7 @@
             <span class="pw-shot"><img loading="lazy" src="assets/screenshot_mm.jpg" alt="Midnight Mystery case builder"
                 width="1400" height="746" /></span>
           </span>
+          <h3 class="pd-label">How it works</h3>
           <p>One model (about 27B parameters) writes the whole case: the plot, the suspects, the clues and the
             lies. Then it plays every character live while you interrogate them and try to catch the one who's
             not telling the truth.</p>
@@ -382,7 +388,7 @@
           </div>
           <div class="pd-links">
             <a class="btn btn-primary" href="https://huggingface.co/spaces/lcpizani/midnight_mystery_space"
-              target="_blank" rel="noopener noreferrer" data-track="work: midnight mystery play">Play it on Hugging Face →</a>
+              target="_blank" rel="noopener noreferrer" data-track="work: midnight mystery play">Play it on Hugging Face <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
         </div>
       </article>
@@ -392,13 +398,35 @@
 
   <dialog class="pd" aria-labelledby="pd-title">
     <div class="pd-panel">
-      <button class="pd-close" type="button" aria-label="Close">×</button>
-      <div class="pd-media-slot"></div>
-      <div class="pd-body">
-        <span class="pw-meta pd-meta"></span>
-        <h2 class="pw-title" id="pd-title"></h2>
-        <div class="pd-content"></div>
+      <button class="pd-close" type="button" aria-label="Close project">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="pd-view">
+        <div class="pd-media-slot"></div>
+        <div class="pd-body">
+          <header class="pd-head">
+            <span class="pd-meta"></span>
+            <h2 class="pd-title" id="pd-title"></h2>
+            <p class="pd-lead"></p>
+          </header>
+          <div class="pd-grid">
+            <div class="pd-story"></div>
+            <aside class="pd-aside" aria-label="Project details"></aside>
+          </div>
+        </div>
       </div>
+      <nav class="pd-nav" aria-label="More projects">
+        <button class="pd-step pd-prev" type="button">
+          <span class="pd-step-dir"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</span>
+          <span class="pd-step-name"></span>
+        </button>
+        <span class="pd-count" aria-hidden="true"></span>
+        <button class="pd-step pd-next" type="button">
+          <span class="pd-step-dir">Next<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="pd-step-name"></span>
+        </button>
+      </nav>
+      <p class="sr-only" aria-live="polite" id="pd-status"></p>
     </div>
   </dialog>
 
@@ -413,7 +441,7 @@
     <span class="footer-loc">New York City</span>
   </footer>
   <script src="reveal.js?v=1"></script>
-  <script src="projects.js?v=2"></script>
+  <script src="projects.js?v=4"></script>
   <script src="nav.js?v=3"></script>
 </body>
 
