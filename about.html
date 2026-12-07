@@ -527,6 +527,73 @@
       border-bottom: none;
     }
 
+    /* ── ACHIEVEMENTS ── */
+    .ach-lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-top: 1rem;
+    }
+
+    .ach {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+      margin-top: 2.6rem;
+    }
+
+    .ach-col {
+      border-top: 2px solid var(--ink);
+      padding-top: 1.1rem;
+    }
+
+    .ach-col h3 {
+      margin-bottom: 0.6rem;
+    }
+
+    .ach-col ul {
+      list-style: none;
+    }
+
+    .ach-col li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ach-col li:last-child {
+      border-bottom: none;
+    }
+
+    .ach-name {
+      display: block;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .ach-sub {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .ach {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.2rem 2rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ach {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ── OFF THE CLOCK ── */
     .clock {
       display: grid;
@@ -722,6 +789,7 @@
     <li><a href="#intro" class="on" aria-current="true"><span>Intro</span></a></li>
     <li><a href="#work"><span>Work</span></a></li>
     <li><a href="#education"><span>Education</span></a></li>
+    <li><a href="#achievements"><span>Achievements</span></a></li>
     <li><a href="#skills"><span>Skills</span></a></li>
     <li><a href="#life"><span>Off the clock</span></a></li>
     <li><a href="#contact"><span>Let's talk</span></a></li>
@@ -859,6 +927,65 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ── ACHIEVEMENTS ── -->
+    <section class="slide" id="achievements">
+      <div class="slide-inner">
+        <h2 class="big-head rv">Achievements</h2>
+        <p class="ach-lead rv" style="--d:1">The things I'm proud of, from math olympiads back in São Paulo to a
+          datathon win at NYU.</p>
+        <div class="ach">
+          <div class="ach-col rv" style="--d:1">
+            <h3>Competitions</h3>
+            <ul>
+              <li><span class="ach-name">Winner, IBM Z Datathon at NYU</span>
+                <span class="ach-sub">2026 · Time to Safety</span></li>
+              <li><span class="ach-name">1st place, AI Excellence Award in the Americas</span>
+                <span class="ach-sub">2026 · IBM Z Datathon</span></li>
+            </ul>
+          </div>
+          <div class="ach-col rv" style="--d:2">
+            <h3>School</h3>
+            <ul>
+              <li><span class="ach-name">Summa Cum Laude</span>
+                <span class="ach-sub">2026 · St. Ambrose</span></li>
+              <li><span class="ach-name">Dean's List, every semester</span>
+                <span class="ach-sub">2022 – 2026</span></li>
+              <li><span class="ach-name">Academic &amp; athletic scholarships</span>
+                <span class="ach-sub">2022 – 2026</span></li>
+              <li><span class="ach-name">Pi Mu Epsilon, math honor society</span>
+                <span class="ach-sub">2025 – 2026</span></li>
+              <li><span class="ach-name">Phi Eta Sigma, academic honor society</span>
+                <span class="ach-sub">2023 – 2026</span></li>
+            </ul>
+          </div>
+          <div class="ach-col rv" style="--d:3">
+            <h3>Soccer</h3>
+            <ul>
+              <li><span class="ach-name">Team captain, St. Ambrose</span>
+                <span class="ach-sub">Starting defender, 2022 – 2026</span></li>
+              <li><span class="ach-name">NAIA Daktronics Scholar-Athlete</span>
+                <span class="ach-sub">2023 &amp; 2024</span></li>
+              <li><span class="ach-name">CCAC All-Academic Team</span>
+                <span class="ach-sub">2023 &amp; 2024</span></li>
+              <li><span class="ach-name">CSC Academic All-District Team</span>
+                <span class="ach-sub">2023 &amp; 2024</span></li>
+            </ul>
+          </div>
+          <div class="ach-col rv" style="--d:4">
+            <h3>Growing up</h3>
+            <ul>
+              <li><span class="ach-name">Silver medal, Kangourou sans Frontières</span>
+                <span class="ach-sub">2021 · math competition</span></li>
+              <li><span class="ach-name">Bronze medal, OBMEP</span>
+                <span class="ach-sub">2017 · Brazilian math olympiad</span></li>
+              <li><span class="ach-name">Bronze medal, Mathématiques sans Frontières</span>
+                <span class="ach-sub">2017 · team</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
