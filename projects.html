@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRBLCZBWV"></script>
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <style>
     .work-head {
       max-width: 640px;
@@ -64,14 +64,14 @@
     </button>
   </nav>
 
-  <main class="page">
+  <main class="page" data-reveal>
     <header class="work-head">
-      <h1 class="fade">Things I've built</h1>
-      <p class="fade-2">Some for competitions, some for fun, most of them because I couldn't stop thinking about
+      <h1 data-letters="type">Things I've built</h1>
+      <p class="rv">Some for competitions, some for fun, most of them because I couldn't stop thinking about
         the idea. Click any of them for a closer look.</p>
     </header>
 
-    <div class="pw-list fade-3">
+    <div class="pw-list rv" style="--d:1">
 
       <!-- Time to Safety -->
       <article class="pw" id="time-to-safety" style="--tint:#E4F0F5">
@@ -314,6 +314,7 @@
     <span class="footer-loc">New York City</span>
   </footer>
 
+  <script src="reveal.js?v=1"></script>
   <script src="projects.js?v=2"></script>
   <script src="nav.js?v=2"></script>
 </body>

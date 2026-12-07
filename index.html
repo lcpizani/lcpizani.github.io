@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRBLCZBWV"></script>
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <style>
     /* ── HERO (centered, big) ── */
     .hero {
@@ -220,20 +220,20 @@
 
   <main class="page">
     <!-- ── HERO ── -->
-    <header class="hero">
-      <h1 class="fade">Hey, I'm <span class="accent">Lucas</span>.</h1>
-      <p class="hero-bio fade-2">
+    <header class="hero" data-reveal>
+      <h1 data-letters="type">Hey, I'm <span class="accent">Lucas</span>.</h1>
+      <p class="hero-bio rv">
         I'm studying to become a data scientist and machine learning engineer, and right now I'm working
         on my Master's in Data Science at NYU.
       </p>
 
-      <div class="hero-ctas fade-3">
+      <div class="hero-ctas rv" style="--d:1">
         <a class="btn btn-primary" href="projects.html" data-track="hero: see my work">See what I've built →</a>
         <a class="btn btn-outline" href="https://linkedin.com/in/lucas-c-pizani" target="_blank" rel="noopener noreferrer"
           data-track="hero: say hi linkedin">Say hi on LinkedIn</a>
       </div>
 
-      <div class="hero-links fade-4">
+      <div class="hero-links rv" style="--d:2">
         <a href="https://github.com/lcpizani" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
@@ -254,12 +254,12 @@
     </header>
 
     <!-- ── ABOUT ME ── -->
-    <section class="about-me">
-      <div class="about-photo fade-5">
+    <section class="about-me" data-reveal>
+      <div class="about-photo rv">
         <img src="assets/photo_nyc.jpg" alt="Lucas at night in DUMBO, Brooklyn, with the Manhattan Bridge behind him"
           width="1200" height="1600" loading="lazy" />
       </div>
-      <div class="about-copy fade-5">
+      <div class="about-copy rv" style="--d:1">
         <h2>A bit more about me</h2>
         <p>What I love most is building things, taking an idea that's been stuck in my head and actually
           bringing it to life. A lot of those ideas start with soccer. I've played my whole life, and I keep
@@ -277,12 +277,12 @@
     </section>
 
     <!-- ── FEATURED ── -->
-    <section class="featured">
-      <div class="featured-head">
+    <section class="featured" data-reveal>
+      <div class="featured-head rv">
         <h2>A few things I've built</h2>
         <a href="projects.html" data-track="home: see all work">See all →</a>
       </div>
-      <div class="pw-list home-list">
+      <div class="pw-list home-list rv" style="--d:1">
       <article class="pw" id="time-to-safety" style="--tint:#E4F0F5">
         <button class="pw-row" type="button" aria-haspopup="dialog">
           <span class="pw-when">2026</span>
@@ -405,6 +405,7 @@
     </div>
     <span class="footer-loc">New York City</span>
   </footer>
+  <script src="reveal.js?v=1"></script>
   <script src="projects.js?v=2"></script>
   <script src="nav.js?v=2"></script>
 </body>

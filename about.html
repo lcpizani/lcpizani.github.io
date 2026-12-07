@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="snap">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRBLCZBWV"></script>
@@ -27,20 +27,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <style>
     /* ── FULL-SCREEN SECTIONS ──
-       "proximity" snapping settles on a section when you stop near one,
-       but never fights your scroll the way "mandatory" does. */
-    html.snap {
-      scroll-snap-type: y proximity;
+       Each section already leaves room for the nav, so links to a section
+       land at its very top. */
+    html {
       scroll-padding-top: 0;
     }
 
     .slide {
       min-height: 100vh;
       min-height: 100svh;
-      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -52,21 +50,39 @@
       border-top: 1px solid var(--border);
     }
 
+    /* one section at a time (about.js): the page only moves through the script */
+    html.paged {
+      overflow: hidden;
+      scroll-behavior: auto; /* the script's jumps must be instant */
+    }
+
+    /* moving between sections: the old one drifts away and blurs out while
+       the new one comes in from the direction you're scrolling.
+       --dir is 1 going down, -1 going up (set by about.js). Uses the
+       separate translate property so it doesn't fight other transforms. */
+    .slide > * {
+      transition: filter 0.5s ease, opacity 0.5s ease, translate 0.6s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .slide.leaving > * {
+      filter: blur(12px);
+      opacity: 0;
+      translate: 0 calc(var(--dir, 1) * -90px);
+      transition-duration: 0.3s;
+      transition-timing-function: ease-in;
+    }
+
+    .slide.entering > * {
+      filter: blur(12px);
+      opacity: 0;
+      translate: 0 calc(var(--dir, 1) * 90px);
+      transition: none;
+    }
+
     .slide-inner {
       width: 100%;
       max-width: 1040px;
       margin: 0 auto;
-    }
-
-    /* gentle fade-in the first time a section is reached (no movement) */
-    .js .rv {
-      opacity: 0;
-      transition: opacity 0.7s ease;
-      transition-delay: calc(var(--d, 0) * 80ms);
-    }
-
-    .js .slide.in .rv {
-      opacity: 1;
     }
 
     /* ── SIDE DOTS ── */
@@ -593,10 +609,6 @@
 
     /* small screens: free scrolling, sections just stack */
     @media (max-width: 760px), (max-height: 640px) {
-      html.snap {
-        scroll-snap-type: none;
-      }
-
       .slide {
         min-height: auto;
         padding: 88px 1.25rem 64px;
@@ -651,11 +663,6 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .js .rv {
-        opacity: 1;
-      }
-    }
   </style>
 </head>
 
@@ -689,10 +696,10 @@
 
   <main>
     <!-- ── INTRO ── -->
-    <section class="slide in" id="intro">
+    <section class="slide" id="intro">
       <div class="slide-inner intro-grid">
         <div>
-          <h1 class="rv">About me</h1>
+          <h1 data-letters="type">About me</h1>
           <p class="intro-lead rv" style="--d:1">I grew up in São Paulo, Brazil, and came to the U.S. to play college
             soccer at St. Ambrose University in Iowa.</p>
           <p class="intro-lead rv" style="--d:2">Four years and a double major in Data Science and Mathematics later,
@@ -926,7 +933,8 @@
     </section>
   </main>
 
-  <script src="about.js?v=2"></script>
+  <script src="reveal.js?v=1"></script>
+  <script src="about.js?v=6"></script>
   <script src="nav.js?v=2"></script>
 </body>
 
